@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Xử lý văn bản tiếng Việt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Liên kết CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-toggle.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><text x='0' y='48' font-size='48'>📝</text></svg>">
+
+</head>
+
+<body class="light">
+
+  <div class="header-bar">
+    <h2>Xử lý văn bản tiếng Việt</h2>
+    <button id="themeToggle" class="theme-switch" aria-label="Chuyển chế độ sáng/tối">
+      <span class="switch-handle">🌞</span>
+    </button>
+  </div>
+
+  <textarea id="inputText" placeholder="Nhập đoạn văn có dấu, mỗi dòng là một câu..."></textarea>
+  <button onclick="processText()">Xử lý</button>
+
+  <div class="output-container">
+    <div class="output-block">
+      <h4>1. In HOA toàn bộ</h4>
+      <div id="outputUpper"></div>
+    </div>
+
+    <div class="output-block">
+      <h4>2. Viết Hoa Chữ Cái Đầu Mỗi Từ</h4>
+      <div id="outputTitle"></div>
+    </div>
+
+    <div class="output-block">
+      <h4>3. Viết thường không dấu, không khoảng trắng</h4>
+      <div id="outputNoAccent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">📋 Đã sao chép!</div>
+
+  <!-- Liên kết JS -->
+  <script src="theme-toggle.js"></script>
+  <script src="vietnamese-text-tools.js"></script>
+
+</body>
+
+</html>
