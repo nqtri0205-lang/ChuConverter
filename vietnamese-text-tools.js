@@ -53,10 +53,19 @@ function processText() {
   lines.forEach(line => {
     if (line.trim() === '') return;
 
-    upperDiv.appendChild(createResultLine(line.toUpperCase()));
-    titleDiv.appendChild(createResultLine(toTitleCaseUnicode(line)));
-    noAccentDiv.appendChild(createResultLine(removeVietnameseTones(line)));
+    // --- PHẦN BỔ SUNG: tự động thay phần sau "/" bằng Hắc Hổ Audio ---
+    let processedLine = line;
+    const slashIndex = processedLine.indexOf('/');
+    if (slashIndex !== -1) {
+      processedLine = processedLine.slice(0, slashIndex).trim() + " / Hắc Hổ Audio";
+    }
+    // ----------------------------------------------------------------
+
+    upperDiv.appendChild(createResultLine(processedLine.toUpperCase()));
+    titleDiv.appendChild(createResultLine(toTitleCaseUnicode(processedLine)));
+    noAccentDiv.appendChild(createResultLine(removeVietnameseTones(processedLine)));
   });
 }
+
 
 
